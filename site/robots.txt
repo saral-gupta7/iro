@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://iro.srlgpta.xyz/sitemap.xml

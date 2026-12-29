@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>iro, five small jobs for videos and pictures</title>
+<meta name="description" content="A small terminal app over ffmpeg and ImageMagick. Take the colour out, compress, rotate, save stills, and keep or remove the sound. Free, for macOS, Linux and Windows.">
+<link rel="canonical" href="https://iro.srlgpta.xyz/">
+<meta name="author" content="Saral Gupta">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171615" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="iro">
+<meta property="og:title" content="iro, five small jobs for videos and pictures">
+<meta property="og:description" content="Black and white, compress, rotate, stills and sound, in the terminal.">
+<meta property="og:url" content="https://iro.srlgpta.xyz/">
+<meta property="og:image" content="https://iro.srlgpta.xyz/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hokusai’s Red Fuji in slices, half of them without colour, above the word iro">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="iro for language models">
+<link rel="preload" href="/fonts/GeistMono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script>document.documentElement.classList.add('js');window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[
+{"@type":"SoftwareApplication","@id":"https://iro.srlgpta.xyz/#app","name":"iro","description":"A terminal app over ffmpeg and ImageMagick that does five jobs for videos and pictures: black and white, compress, rotate, extract frames, and extract or remove audio.","url":"https://iro.srlgpta.xyz/","applicationCategory":"MultimediaApplication","operatingSystem":"macOS, Linux, Windows","softwareRequirements":"ffmpeg for videos, ImageMagick 7 for pictures","downloadUrl":"https://github.com/saral-gupta7/iro/releases/latest","codeRepository":"https://github.com/saral-gupta7/iro","programmingLanguage":"Go","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"image":"https://iro.srlgpta.xyz/og.jpg","author":{"@type":"Person","name":"Saral Gupta","url":"https://www.srlgpta.xyz"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How do I make a video black and white from the terminal?","acceptedAnswer":{"@type":"Answer","text":"Run iro bnw clip.mp4. It saves clip-bnw.mp4 beside the original and shows the ffmpeg command it used."}},
+{"@type":"Question","name":"How do I compress a video to a certain size?","acceptedAnswer":{"@type":"Answer","text":"Run iro compress talk.mp4 --size 10 for a file of no more than 10 MB."}},
+{"@type":"Question","name":"How do I get still pictures out of a video?","acceptedAnswer":{"@type":"Answer","text":"Run iro frames clip.mp4 --at 1:30 for one, --take some --every 5 for one every five seconds, or --take all for every frame."}},
+{"@type":"Question","name":"How do I extract or remove the audio of a video?","acceptedAnswer":{"@type":"Answer","text":"Run iro audio talk.mp4 to save the sound as an mp3, or iro audio talk.mp4 --do remove for a silent video."}}]}]}</script>
+</head>
+<body>
+<main>
+  <header>
+    <a class="name" href="/"><i class="dot"></i>iro <span lang="ja" title="iro, colour">色</span></a>
+    <a href="https://github.com/saral-gupta7/iro">github</a>
+  </header>
+
+  <h1>Five small jobs for videos and pictures, in the terminal.</h1>
+
+  <figure class="print">
+    <div class="stage"><img src="/fuji.webp" width="1200" height="800" alt="Red Fuji: a brick-red mountain under a blue sky of thin white clouds" fetchpriority="high"><canvas aria-hidden="true"></canvas></div>
+    <div class="jobs" role="group" aria-label="See what each job does">
+      <button data-job="bnw">bnw</button><button data-job="compress">compress</button><button data-job="rotate">rotate</button><button data-job="frames">frames</button><button data-job="audio">audio</button><i class="ink" aria-hidden="true"></i>
+    </div>
+    <figcaption><p class="cmd"><span class="ps">$</span> <span class="line">iro bnw fuji.jpg</span></p><p class="what">Takes the colour out.</p></figcaption>
+  </figure>
+
+  <section class="get" aria-label="Install">
+    <div class="tabs" role="tablist" aria-label="How to install">
+      <button role="tab" aria-selected="true" data-cmd="curl -fsSL https://iro.srlgpta.xyz/install.sh | sh">curl</button><button role="tab" aria-selected="false" data-cmd="go install github.com/saral-gupta7/iro/cmd/iro@latest">go</button><button role="tab" aria-selected="false" data-cmd="brew install ffmpeg imagemagick">what it needs</button>
+    </div>
+    <button class="copy" aria-label="Copy the command"><code>curl -fsSL https://iro.srlgpta.xyz/install.sh | sh</code><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path class="a" d="M5.5 5.5v-3h8v8h-3M2.5 5.5h8v8h-8z"/><path class="b" d="M3 8.5l3.200 3.200L13 4.800"/></svg></button>
+    <p class="small">macOS, Linux and Windows. <a href="https://github.com/saral-gupta7/iro/releases/latest">All downloads</a></p>
+  </section>
+
+  <section class="film" aria-label="Demonstration">
+    <video muted playsinline loop preload="none" width="1440" height="1320" aria-label="A recording of iro. It turns a print black and white, compresses a video, turns a picture the right way up, saves three stills and saves the sound."></video>
+    <div class="parts" role="group" aria-label="Parts of the film"></div>
+  </section>
+
+  <section class="notes" aria-label="Good to know">
+    <p><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="n1a" x="4" y="6" width="11" height="13" rx="1.5"/><rect class="n1b" x="9" y="4" width="11" height="13" rx="1.5"/></svg><span>Your originals are never changed. New files go beside them.</span></p>
+    <p><svg viewBox="0 0 24 24" aria-hidden="true"><path class="n2" d="M4 8l4 4-4 4"/><path class="n2b" d="M11 16h9"/></svg><span>The ffmpeg or ImageMagick command is always on screen, ready to copy.</span></p>
+    <p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16" opacity=".35"/><path class="n3" d="M4 18h16"/><circle class="n3b" cx="12" cy="9" r="3.5"/></svg><span>Stop halfway and nothing half made is left behind.</span></p>
+    <p><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="n4" x="4" y="4" width="16" height="16" rx="2"/><path class="n4b" d="M9 12h6"/></svg><span>If a file can’t get smaller, it says so and saves nothing.</span></p>
+  </section>
+
+  <footer>
+    <p>Free, MIT licence. By <a href="https://www.srlgpta.xyz">Saral Gupta</a>.</p>
+    <p>Prints by Hokusai and Hiroshige, from <a href="https://www.metmuseum.org/art/collection/search/36490">The Met</a>, in the public domain.</p>
+  </footer>
+</main>
+<script src="/app.js" defer></script>
+</body>
+</html>

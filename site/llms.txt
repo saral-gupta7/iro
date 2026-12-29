@@ -1,0 +1,35 @@
+# iro
+
+> iro is a free, open-source terminal app over ffmpeg and ImageMagick that does five jobs for videos and pictures: black and white, compress, rotate, extract frames, and extract or remove audio. Written in Go, for macOS, Linux and Windows.
+
+- Website: https://iro.srlgpta.xyz/
+- Source: https://github.com/saral-gupta7/iro
+- Releases: https://github.com/saral-gupta7/iro/releases/latest
+- Licence: MIT
+- Author: Saral Gupta (https://www.srlgpta.xyz)
+- iro replaces two earlier tools, cue and pixel.
+
+## Install
+
+```sh
+brew install ffmpeg imagemagick
+curl -fsSL https://iro.srlgpta.xyz/install.sh | sh
+go install github.com/saral-gupta7/iro/cmd/iro@latest
+```
+
+## Use
+
+```sh
+iro                                           # the interface, in this folder
+iro bnw photo.jpg clip.mov                    # take the colour out
+iro compress talk.mp4 --size 10               # no more than 10 MB
+iro compress photo.jpg --level strong         # balanced, light or strong
+iro rotate scan.png --turn left               # right, left or over
+iro frames clip.mp4 --at 1:30                 # one still
+iro frames clip.mp4 --take some --every 5     # one every five seconds
+iro audio talk.mp4 --format wav               # save the sound: mp3, m4a or wav
+iro audio talk.mp4 --do remove                # a silent video
+iro doctor                                    # is anything missing?
+```
+
+New files go beside the original, which is never changed. `-n` shows the ffmpeg or magick command without running it.

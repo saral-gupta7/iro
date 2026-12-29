@@ -2,7 +2,7 @@
 
 Five small jobs for videos and pictures, in the terminal.
 
-![Turning a photo black and white, then compressing a video](https://iro.srlgpta.xyz/demo.webp)
+![Turning a photo black and white, then compressing a video](https://iro.srlgpta.xyz/demo-moving.webp)
 
 | | Videos | Pictures | |
 |---|:-:|:-:|---|
