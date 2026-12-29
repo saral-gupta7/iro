@@ -81,12 +81,20 @@ func (l look) bar(w int, done float64, drain bool) string {
 	return b.String()
 }
 
-func (l look) keys(pairs ...string) string {
+// keys lists what can be pressed. The last pair is the way out and always
+// stays; of the others, those go that don't fit into w.
+func (l look) keys(w int, pairs ...string) string {
+	n := len(pairs) - 2
+	room := w - lipgloss.Width(pairs[n]+" "+pairs[n+1])
 	var p []string
-	for i := 0; i+1 < len(pairs); i += 2 {
+	for i := 0; i < n; i += 2 {
+		if room -= lipgloss.Width(pairs[i]+" "+pairs[i+1]) + 3; room < 0 {
+			break
+		}
 		p = append(p, l.muted.Render(pairs[i])+" "+l.faint.Render(pairs[i+1]))
 	}
-	return strings.Join(p, l.faint.Render("   "))
+	p = append(p, l.muted.Render(pairs[n])+" "+l.faint.Render(pairs[n+1]))
+	return strings.Join(p, "   ")
 }
 
 // cut shortens s to w cells, and fill makes it exactly that wide.

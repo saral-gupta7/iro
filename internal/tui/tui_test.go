@@ -1,6 +1,7 @@
 package tui
 
 import (
+	"charm.land/lipgloss/v2"
 	"context"
 	"os"
 	"os/exec"
@@ -162,5 +163,15 @@ func TestWrapKeepsFlagsWhole(t *testing.T) {
 	}
 	if got := tail("~/one/two/three", 8); got != "…o/three" {
 		t.Fatal(got)
+	}
+}
+
+func TestKeysFit(t *testing.T) {
+	l := newLook(true)
+	for w := 8; w < 90; w++ {
+		s := l.keys(w, "o", "open", "f", "folder", "enter", "another", "q", "quit")
+		if lipgloss.Width(s) > w || !strings.Contains(s, "quit") {
+			t.Fatalf("%d: %q", w, s)
+		}
 	}
 }

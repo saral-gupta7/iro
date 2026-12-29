@@ -224,8 +224,8 @@ func (p *picker) key(msg tea.KeyPressMsg) ([]string, tea.Cmd) {
 	return nil, p.read()
 }
 
-func (p *picker) help(l look) string {
-	return l.keys("enter", "choose", "space", "several", "ctrl+a", "all", "←", "folder up", "a-z", "find", "esc", "back")
+func (p *picker) help(l look, w int) string {
+	return l.keys(w, "enter", "choose", "space", "several", "ctrl+a", "all", "←", "folder up", "a-z", "find", "esc", "back")
 }
 
 func (p *picker) view(l look, w, h int) string {

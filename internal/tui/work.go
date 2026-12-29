@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"math"
 	"path/filepath"
 	"strings"
 	"time"
@@ -131,7 +132,11 @@ func Outcome(j ops.Job) string {
 	case j.Folder:
 		return fmt.Sprintf("%d stills · %s", ops.Count(j.Out), media.HumanSize(size))
 	case j.In.Size > 0 && media.KindOf(j.Out) == j.In.Kind:
-		return fmt.Sprintf("%s → %s  %+.0f%%", media.HumanSize(j.In.Size), media.HumanSize(size), (float64(size)/float64(j.In.Size)-1)*100)
+		s := media.HumanSize(j.In.Size) + " → " + media.HumanSize(size)
+		if d := math.Round((float64(size)/float64(j.In.Size) - 1) * 100); d != 0 {
+			s += fmt.Sprintf("  %+.0f%%", d)
+		}
+		return s
 	}
 	return media.HumanSize(size)
 }

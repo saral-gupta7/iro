@@ -45,7 +45,7 @@ var frames = &Op{
 				return Job{}, err
 			}
 			// The first one, and then each that is far enough from the last.
-			line = append(line, "-vf", "select='isnan(prev_selected_t)+gte(t-prev_selected_t,"+num(n)+"-0.001)'")
+			line = append(line, "-vf", `select=isnan(prev_selected_t)+gte(t-prev_selected_t+0.001\,`+num(n)+`)`)
 		}
 		line = append(append(line, "-fps_mode", "vfr"), fine...)
 		return Job{Out: dir, Folder: true, Steps: [][]string{append(line, filepath.Join(dir, "%05d."+ext))}, Total: in.Duration}, nil

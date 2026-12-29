@@ -272,20 +272,20 @@ func (m *Model) View() tea.View {
 	var body, foot string
 	switch m.screen {
 	case home:
-		body, foot = m.homeView(w), l.keys("↑↓", "move", "enter", "choose", "q", "quit")
+		body, foot = m.homeView(w), l.keys(w, "↑↓", "move", "enter", "choose", "q", "quit")
 	case picking:
-		body, foot = m.pick.view(l, w, m.h-6), m.pick.help(l)
+		body, foot = m.pick.view(l, w, m.h-6), m.pick.help(l, w)
 	case asking:
-		body, foot = m.form.view(l, w), l.keys("↑↓", "move", "←→", "change", "enter", "run", "esc", "other files")
+		body, foot = m.form.view(l, w), l.keys(w, "↑↓", "move", "←→", "change", "enter", "run", "esc", "other files")
 	case working:
-		body, foot = m.work.view(l, w, m.tick), l.keys("esc", "stop")
+		body, foot = m.work.view(l, w, m.tick), l.keys(w, "esc", "stop")
 		v.ProgressBar = tea.NewProgressBar(tea.ProgressBarDefault, int(m.work.now.Percent*100))
 	case finished:
 		body = m.work.doneView(l, w)
 		if m.work.err != nil {
-			foot = l.keys("enter", "change something", "c", "copy command", "q", "quit")
+			foot = l.keys(w, "enter", "change something", "c", "copy command", "q", "quit")
 		} else {
-			foot = l.keys("o", "open", "f", "show in folder", "n", "go on with it", "c", "copy command", "enter", "another", "q", "quit")
+			foot = l.keys(w, "enter", "another", "n", "go on with it", "o", "open", "f", "folder", "c", "copy command", "q", "quit")
 		}
 	}
 	if m.note != "" {
