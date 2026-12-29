@@ -1,0 +1,28 @@
+version: 2
+project_name: iro
+builds:
+  - main: ./cmd/iro
+    binary: iro
+    env: [CGO_ENABLED=0]
+    goos: [darwin, linux, windows]
+    goarch: [amd64, arm64]
+    flags: [-trimpath]
+    ldflags:
+      - -s -w -X main.version={{.Version}} -X main.commit={{.ShortCommit}}
+archives:
+  - name_template: "{{ .ProjectName }}_{{ .Os }}_{{ .Arch }}"
+    formats: [tar.gz]
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+    files: [README.md, LICENSE]
+checksum:
+  name_template: checksums.txt
+changelog:
+  sort: asc
+  filters:
+    exclude: ["^docs:", "^site:"]
+release:
+  footer: |
+    `curl -fsSL https://iro.srlgpta.xyz/install.sh | sh`, or `go install github.com/saral-gupta7/iro/cmd/iro@latest`.
+    Videos need [ffmpeg](https://ffmpeg.org), pictures need [ImageMagick 7](https://imagemagick.org).
